@@ -102,6 +102,12 @@ const treatments = [
   { icon: Feather, name: "MR-7 · MR-8", text: "Materiales de alto índice: micas más delgadas y ligeras, ideales para graduaciones altas." },
 ];
 
+const brandVideos = [
+  { brand: "Kodak Lens", label: "Esto lo cambia todo", src: "/videos/kodak-esto-cambia-todo.mp4", poster: "/images/videos/poster-kodak-esto-cambia-todo.jpg" },
+  { brand: "Kodak Lens", label: "Vision First Infinite", src: "/videos/kodak-infinite.mp4", poster: "/images/videos/poster-kodak-infinite.jpg" },
+  { brand: "Crizal · Essilor", label: "Resisten casi todos los tests", src: "/videos/crizal.mp4", poster: "/images/videos/poster-crizal.jpg" },
+];
+
 const deliveryChecks = [
   "Medida y color del armazón adecuados a tu rostro y a tu graduación",
   "Tipo y color de mica confirmados según tu pedido",
@@ -322,6 +328,35 @@ export default function ServiciosPage() {
               </article>
             ))}
           </div>
+
+          <Reveal delay={100}>
+            <div className="space-y-6">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-neutral-950/10 pb-5">
+                <h3 className="text-2xl font-extrabold tracking-[-0.035em] text-neutral-950">Conócelas en video</h3>
+                <p className="text-sm text-neutral-500 max-w-md">
+                  Material oficial de Kodak Lens y Crizal · Essilor.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {brandVideos.map((v) => (
+                  <figure key={v.src} className="rounded-[1.25rem] border border-neutral-950/10 bg-white p-3 space-y-3">
+                    <video
+                      controls
+                      preload="none"
+                      poster={v.poster}
+                      className="w-full aspect-video rounded-xl bg-neutral-950"
+                    >
+                      <source src={v.src} type="video/mp4" />
+                    </video>
+                    <figcaption className="px-1 pb-1">
+                      <span className="block text-sm font-bold text-neutral-950">{v.brand}</span>
+                      <span className="block text-xs text-neutral-500">{v.label}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </Reveal>
 
           <div className="rounded-[1.5rem] border border-neutral-950/10 bg-white p-8 sm:p-10 space-y-7">
             <div className="flex items-start gap-5">
