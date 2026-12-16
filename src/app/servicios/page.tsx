@@ -18,6 +18,7 @@ import {
   Waves,
 } from "lucide-react";
 import CtaBanner from "@/components/CtaBanner";
+import BrandVideos from "@/components/BrandVideos";
 import { SectionHeading, IconBox } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 
@@ -100,12 +101,6 @@ const treatments = [
   },
   { icon: Sparkles, name: "Crizal", text: "Tratamiento antirreflejante que reduce reflejos y facilita la limpieza." },
   { icon: Feather, name: "MR-7 · MR-8", text: "Materiales de alto índice: micas más delgadas y ligeras, ideales para graduaciones altas." },
-];
-
-const brandVideos = [
-  { brand: "Kodak Lens", label: "Esto lo cambia todo", src: "/videos/kodak-esto-cambia-todo.mp4", poster: "/images/videos/poster-kodak-esto-cambia-todo.jpg" },
-  { brand: "Kodak Lens", label: "Vision First Infinite", src: "/videos/kodak-infinite.mp4", poster: "/images/videos/poster-kodak-infinite.jpg" },
-  { brand: "Crizal · Essilor", label: "Resisten casi todos los tests", src: "/videos/crizal.mp4", poster: "/images/videos/poster-crizal.jpg" },
 ];
 
 const deliveryChecks = [
@@ -337,24 +332,7 @@ export default function ServiciosPage() {
                   Material oficial de Kodak Lens y Crizal · Essilor.
                 </p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {brandVideos.map((v) => (
-                  <figure key={v.src} className="rounded-[1.25rem] border border-neutral-950/10 bg-white p-3 space-y-3">
-                    <video
-                      controls
-                      preload="none"
-                      poster={v.poster}
-                      className="w-full aspect-video rounded-xl bg-neutral-950"
-                    >
-                      <source src={v.src} type="video/mp4" />
-                    </video>
-                    <figcaption className="px-1 pb-1">
-                      <span className="block text-sm font-bold text-neutral-950">{v.brand}</span>
-                      <span className="block text-xs text-neutral-500">{v.label}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+              <BrandVideos />
             </div>
           </Reveal>
 
