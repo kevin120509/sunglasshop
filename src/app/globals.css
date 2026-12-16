@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -10,7 +10,7 @@
   }
 
   body {
-    @apply bg-white text-neutral-900 antialiased;
+    @apply bg-[#f5f3ee] text-neutral-950 antialiased;
   }
 
   ::selection {
@@ -20,6 +20,20 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-red-600;
   }
+}
+
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(10 10 10 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 10 10 / 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
 }
 
 @keyframes menu-in {

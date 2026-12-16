@@ -1,6 +1,6 @@
 // Event tracking helper for Google Ads, Meta Pixel, and Google Analytics 4
 
-type EventName =
+export type EventName =
   | "click_phone"
   | "click_whatsapp"
   | "click_directions"
