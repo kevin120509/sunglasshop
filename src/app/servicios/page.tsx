@@ -1,26 +1,25 @@
-"use client";
-
 import {
-  Eye,
-  ShieldCheck,
-  Sparkles,
-  Settings,
-  Ruler,
-  Stethoscope,
-  Plus,
-  Check,
-  FileDown,
-  Focus,
-  Split,
-  Waves,
   Award,
   Camera,
-  MonitorSmartphone,
-  SunMoon,
+  Check,
+  ClipboardCheck,
+  Eye,
   Feather,
-  ClipboardCheck
+  Focus,
+  MonitorSmartphone,
+  Plus,
+  Ruler,
+  Settings,
+  ShieldCheck,
+  Sparkles,
+  Split,
+  Stethoscope,
+  SunMoon,
+  Waves,
 } from "lucide-react";
-import { SectionHeading, IconBox, PendingNote, CtaBanner } from "@/components/ui";
+import CtaBanner from "@/components/CtaBanner";
+import BrandVideos from "@/components/BrandVideos";
+import { SectionHeading, IconBox } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 
 const services = [
@@ -46,7 +45,8 @@ const services = [
     icon: Settings,
     title: "Ajuste y Hospital de Lentes",
     text: "Ajustamos tus lentes después del examen para que la mica quede en la posición correcta. También realizamos nivelación de varillas, cambio de plaquetas y reparaciones.",
-    pending: "Disponibilidad de refacciones específicas",
+    note: "Disponibilidad de refacciones específicas sujeta a revisión en tienda",
+    accent: true,
   },
 ];
 
@@ -87,16 +87,20 @@ const lensDesigns = [
 const treatments = [
   { icon: Award, name: "Varilux · Essilor", text: "Micas progresivas de una de las marcas líderes a nivel mundial." },
   { icon: Camera, name: "Kodak Lens", text: "Micas de alta calidad para resolver distintos problemas visuales." },
-  { icon: MonitorSmartphone, name: "DEESIK Blue HD X6", text: "Micas con protección contra luz azul y antirreflejante con capa hidrofóbica fácil de limpiar.", brochure: "/folletos/folleto-micas-deesik-blue-hd-x6.pdf" },
-  { icon: SunMoon, name: "Transitions Gen S · XTRAactive", text: "Fotocromáticos que se aclaran u oscurecen según la luz; el XTRAactive alcanza su tono más oscuro incluso dentro del auto.", brochure: "/folletos/folleto-lentes-transitions-gen-s.pdf" },
+  {
+    icon: MonitorSmartphone,
+    name: "DEESIK Blue HD X6",
+    text: "Micas con protección contra luz azul y antirreflejante con capa hidrofóbica fácil de limpiar.",
+    brochure: "/folletos/folleto-micas-deesik-blue-hd-x6-realistic-v2.pdf",
+  },
+  {
+    icon: SunMoon,
+    name: "Transitions Gen S · XTRAactive",
+    text: "Fotocromáticos que se aclaran u oscurecen según la luz; el XTRAactive alcanza su tono más oscuro incluso dentro del auto.",
+    brochure: "/folletos/folleto-lentes-transitions-gen-s-realistic-v2.pdf",
+  },
   { icon: Sparkles, name: "Crizal", text: "Tratamiento antirreflejante que reduce reflejos y facilita la limpieza." },
   { icon: Feather, name: "MR-7 · MR-8", text: "Materiales de alto índice: micas más delgadas y ligeras, ideales para graduaciones altas." },
-];
-
-const brandVideos = [
-  { brand: "Kodak Lens", label: "Esto lo cambia todo", src: "/videos/kodak-esto-cambia-todo.mp4", poster: "/images/videos/poster-kodak-esto-cambia-todo.jpg" },
-  { brand: "Kodak Lens", label: "Vision First Infinite", src: "/videos/kodak-infinite.mp4", poster: "/images/videos/poster-kodak-infinite.jpg" },
-  { brand: "Crizal · Essilor", label: "Resisten casi todos los tests", src: "/videos/crizal.mp4", poster: "/images/videos/poster-crizal.jpg" },
 ];
 
 const deliveryChecks = [
@@ -139,7 +143,13 @@ const faqSchema = {
   })),
 };
 
-const container = "max-w-6xl mx-auto px-5 sm:px-6";
+const container = "max-w-7xl mx-auto px-5 sm:px-6";
+const sectionNav = [
+  { label: "Servicios", href: "#servicios" },
+  { label: "Micas", href: "#micas" },
+  { label: "Tratamientos", href: "#tratamientos" },
+  { label: "Preguntas", href: "#preguntas" },
+];
 
 export default function ServiciosPage() {
   return (
@@ -149,59 +159,80 @@ export default function ServiciosPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
 
-      {/* INTRO + SERVICIOS */}
-      <section className="py-20 sm:py-24">
-        <div className={`${container} space-y-14`}>
+      <section className="relative overflow-hidden bg-neutral-950 text-white">
+        <div className="absolute inset-0 bg-grid-light" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 h-1 bg-red-600" aria-hidden="true" />
+        <div className={`${container} relative py-18 sm:py-24 space-y-10`}>
           <SectionHeading
             as="h1"
             eyebrow="Servicios ópticos"
             title="Primero resolvemos cómo ves"
             text="Te explicamos con claridad cada paso para que tomes la mejor decisión sobre tu vista y tus lentes."
+            light
+          />
+          <nav aria-label="Secciones de servicios" className="flex flex-wrap gap-2">
+            {sectionNav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-full border border-white/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-neutral-300 transition-colors hover:border-red-500 hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      <section id="servicios" className="scroll-mt-32 py-20 sm:py-24 bg-grid-dark">
+        <div className={`${container} space-y-12`}>
+          <SectionHeading
+            eyebrow="Atención principal"
+            title="Cuatro servicios, una sola prioridad: que veas bien"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-neutral-200 border border-neutral-200 rounded-xl overflow-hidden">
-            {services.map(({ icon: Icon, title, text, note, pending }, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {services.map(({ icon: Icon, title, text, note, accent }, i) => (
               <Reveal key={title} delay={i * 100} className="h-full">
-              <div className="bg-white p-8 sm:p-10 flex flex-col justify-between gap-8 h-full">
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between">
-                    <IconBox accent={!!pending}>
-                      <Icon size={20} />
-                    </IconBox>
-                    <span className="text-sm font-semibold text-neutral-300 tabular-nums">0{i + 1}</span>
+                <article className="group flex h-full flex-col justify-between gap-10 rounded-[1.5rem] border border-neutral-950/10 bg-white p-8 sm:p-10 transition-all hover:-translate-y-1 hover:border-neutral-950 hover:shadow-xl hover:shadow-neutral-950/8">
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <IconBox accent={accent}>
+                        <Icon size={20} />
+                      </IconBox>
+                      <span className="text-4xl font-extrabold tracking-[-0.06em] text-neutral-200">0{i + 1}</span>
+                    </div>
+                    <div className="space-y-3">
+                      <h2 className="text-2xl font-extrabold tracking-[-0.035em] text-neutral-950">{title}</h2>
+                      <p className="text-neutral-600 leading-relaxed">{text}</p>
+                    </div>
                   </div>
-                  <h2 className="text-xl font-semibold tracking-tight text-neutral-900">{title}</h2>
-                  <p className="text-neutral-600 leading-relaxed">{text}</p>
-                </div>
-                {pending ? (
-                  <PendingNote>{pending}</PendingNote>
-                ) : (
-                  <p className="text-xs font-medium uppercase tracking-wider text-neutral-400">{note}</p>
-                )}
-              </div>
+                  <p className="border-t border-neutral-950/10 pt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-600">{note}</p>
+                </article>
               </Reveal>
             ))}
           </div>
 
-          {/* ALCANCE HONESTO */}
           <Reveal delay={100}>
-          <div className="bg-neutral-950 text-white rounded-xl p-8 sm:p-10 flex flex-col sm:flex-row gap-6">
-            <IconBox accent>
-              <Stethoscope size={20} />
-            </IconBox>
-            <div className="space-y-2">
-              <h2 className="text-lg font-semibold">Honestidad ante todo</h2>
-              <p className="text-neutral-400 leading-relaxed max-w-3xl">
-                Nuestra prioridad es que veas bien. Si durante el examen notamos señales de cataratas, glaucoma o complicaciones por diabetes o hipertensión, te recomendaremos acudir con un médico oftalmólogo antes de cualquier otra cosa.
-              </p>
+            <div className="rounded-[1.5rem] bg-neutral-950 text-white p-8 sm:p-10 flex flex-col sm:flex-row gap-6 relative overflow-hidden">
+              <div className="absolute inset-0 bg-grid-light" aria-hidden="true" />
+              <div className="relative flex flex-col sm:flex-row gap-6">
+                <IconBox accent>
+                  <Stethoscope size={20} />
+                </IconBox>
+                <div className="space-y-2">
+                  <h2 className="text-2xl font-extrabold tracking-[-0.035em]">Honestidad ante todo</h2>
+                  <p className="text-neutral-400 leading-relaxed max-w-3xl">
+                    Nuestra prioridad es que veas bien. Si durante el examen notamos señales de cataratas, glaucoma o complicaciones por diabetes o hipertensión, te recomendaremos acudir con un médico oftalmólogo antes de cualquier otra cosa.
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
           </Reveal>
         </div>
       </section>
 
-      {/* GAMAS DE MICAS */}
-      <section className="py-20 sm:py-24 bg-neutral-50 border-y border-neutral-200">
+      <section id="micas" className="scroll-mt-32 py-20 sm:py-24 bg-white border-y border-neutral-950/10">
         <div className={`${container} space-y-14`}>
           <SectionHeading
             eyebrow="Micas"
@@ -209,122 +240,110 @@ export default function ServiciosPage() {
             text="Te explicamos las diferencias entre cada gama para que elijas con información."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             {micaRanges.map(({ name, text, recommended }, i) => (
               <Reveal key={name} delay={i * 120} className="h-full">
-              <div
-                className={`relative rounded-xl overflow-hidden p-8 space-y-4 h-full ${
-                  recommended ? "bg-neutral-950 text-white" : "bg-white border border-neutral-200"
-                }`}
-              >
-                {recommended && (
-                  <span className="absolute top-0 right-0 bg-red-600 text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-bl-lg">
-                    Recomendada
-                  </span>
-                )}
-                <span className={`text-sm font-semibold tabular-nums ${recommended ? "text-red-500" : "text-neutral-400"}`}>
-                  Gama 0{i + 1}
-                </span>
-                <h3 className="text-2xl font-semibold tracking-tight">{name}</h3>
-                <p className={`leading-relaxed ${recommended ? "text-neutral-300" : "text-neutral-600"}`}>{text}</p>
-              </div>
+                <article
+                  className={`relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] p-8 ${
+                    recommended ? "bg-neutral-950 text-white" : "border border-neutral-950/10 bg-[#f5f3ee]"
+                  }`}
+                >
+                  {recommended && (
+                    <span className="absolute top-0 right-0 rounded-bl-xl bg-red-600 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white">
+                      Recomendada
+                    </span>
+                  )}
+                  <div className="space-y-5">
+                    <span className={`text-xs font-bold uppercase tracking-[0.18em] ${recommended ? "text-red-500" : "text-neutral-600"}`}>
+                      Gama 0{i + 1}
+                    </span>
+                    <h3 className="text-3xl font-extrabold tracking-[-0.04em]">{name}</h3>
+                    <p className={`leading-relaxed ${recommended ? "text-neutral-300" : "text-neutral-600"}`}>{text}</p>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>
 
-          {/* DISEÑOS DE MICA */}
           <div className="pt-6 space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-neutral-200 pb-6">
-              <h3 className="text-xl font-semibold tracking-tight text-neutral-900">Diseños según tu necesidad</h3>
-              <p className="text-sm text-neutral-500 max-w-md">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-neutral-950/10 pb-6">
+              <h3 className="text-2xl font-extrabold tracking-[-0.035em] text-neutral-950">Diseños según tu necesidad</h3>
+              <p className="text-sm text-neutral-600 max-w-md">
                 El diseño correcto depende de tu edad y graduación. En el examen te decimos cuál te conviene.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {lensDesigns.map(({ icon: Icon, name, text }, i) => (
                 <Reveal key={name} delay={i * 100}>
-                <div className="space-y-3">
-                  <IconBox>
-                    <Icon size={18} />
-                  </IconBox>
-                  <h4 className="font-semibold text-neutral-900">{name}</h4>
-                  <p className="text-sm text-neutral-600 leading-relaxed">{text}</p>
-                </div>
+                  <article className="h-full rounded-[1.25rem] border border-neutral-950/10 bg-[#f5f3ee] p-6 space-y-4">
+                    <IconBox>
+                      <Icon size={18} />
+                    </IconBox>
+                    <h4 className="text-lg font-extrabold tracking-[-0.025em] text-neutral-950">{name}</h4>
+                    <p className="text-sm text-neutral-600 leading-relaxed">{text}</p>
+                  </article>
                 </Reveal>
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* MARCAS DE MICAS Y TRATAMIENTOS */}
-          <div className="pt-6 space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-neutral-200 pb-6">
-              <h3 className="text-xl font-semibold tracking-tight text-neutral-900">Micas y tratamientos con respaldo</h3>
-              <p className="text-sm text-neutral-500 max-w-md">
-                Marcas de laboratorio reconocidas internacionalmente y laboratorios locales de Mérida.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {treatments.map(({ icon: Icon, name, text, brochure }) => (
-                <div key={name} className="space-y-2">
-                  <h4 className="flex items-center gap-2 font-semibold text-neutral-900">
-                    <Icon size={16} className="text-red-600 shrink-0" />
-                    {name}
-                  </h4>
+      <section id="tratamientos" className="scroll-mt-32 py-20 sm:py-24 bg-grid-dark">
+        <div className={`${container} space-y-12`}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <SectionHeading
+              eyebrow="Tratamientos"
+              title="Micas y tratamientos con respaldo"
+              text="Marcas de laboratorio reconocidas internacionalmente y laboratorios locales de Mérida."
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {treatments.map(({ icon: Icon, name, text, brochure }) => (
+              <article key={name} className="flex h-full flex-col justify-between gap-8 rounded-[1.25rem] border border-neutral-950/10 bg-white p-6">
+                <div className="space-y-4">
+                  <IconBox>
+                    <Icon size={17} />
+                  </IconBox>
+                  <h3 className="text-lg font-extrabold tracking-[-0.025em] text-neutral-950">{name}</h3>
                   <p className="text-sm text-neutral-600 leading-relaxed">{text}</p>
-                  {brochure && (
-                    <a
-                      href={brochure}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-red-700 transition-colors"
-                    >
-                      <FileDown size={15} />
-                      Descargar folleto
-                    </a>
-                  )}
                 </div>
-              ))}
-            </div>
-            <PendingNote>Disponibilidad de marcas y líneas específicas de micas</PendingNote>
-          </div>
-
-          {/* VIDEOS DE MARCA */}
-          <div className="pt-6 space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-neutral-200 pb-6">
-              <h3 className="text-xl font-semibold tracking-tight text-neutral-900">Conócelas en video</h3>
-              <p className="text-sm text-neutral-500 max-w-md">
-                Material oficial de Kodak Lens y Crizal · Essilor.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {brandVideos.map((v) => (
-                <div key={v.src} className="space-y-2">
-                  <video
-                    controls
-                    preload="none"
-                    poster={v.poster}
-                    className="w-full aspect-video rounded-lg bg-neutral-900"
+                {brochure && (
+                  <a
+                    href={brochure}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-red-700"
                   >
-                    <source src={v.src} type="video/mp4" />
-                  </video>
-                  <div className="space-y-0.5">
-                    <h4 className="text-sm font-semibold text-neutral-900">{v.brand}</h4>
-                    <span className="block text-xs text-neutral-500">{v.label}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+                    <Eye size={15} />
+                    Ver folleto
+                  </a>
+                )}
+              </article>
+            ))}
           </div>
 
-          {/* REVISIÓN AL ENTREGAR */}
-          <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-8 sm:p-10 space-y-6">
+          <Reveal delay={100}>
+            <div className="space-y-6">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-neutral-950/10 pb-5">
+                <h3 className="text-2xl font-extrabold tracking-[-0.035em] text-neutral-950">Conócelas en video</h3>
+                <p className="text-sm text-neutral-500 max-w-md">
+                  Material oficial de Kodak Lens y Crizal · Essilor.
+                </p>
+              </div>
+              <BrandVideos />
+            </div>
+          </Reveal>
+
+          <div className="rounded-[1.5rem] border border-neutral-950/10 bg-white p-8 sm:p-10 space-y-7">
             <div className="flex items-start gap-5">
               <IconBox>
                 <ClipboardCheck size={20} />
               </IconBox>
               <div className="space-y-2">
-                <h3 className="text-xl font-semibold tracking-tight text-neutral-900">Antes de irte, revisamos el ajuste</h3>
-                <p className="text-sm text-neutral-500 max-w-2xl">
+                <h3 className="text-2xl font-extrabold tracking-[-0.035em] text-neutral-950">Antes de irte, revisamos el ajuste</h3>
+                <p className="text-sm text-neutral-600 max-w-2xl">
                   Al entregarte tus lentes verificamos cada punto para que la mica trabaje como debe.
                 </p>
               </div>
@@ -341,20 +360,18 @@ export default function ServiciosPage() {
         </div>
       </section>
 
-      {/* ¿SABÍAS QUE? + FAQ */}
-      <section className="py-20 sm:py-24">
-        <div className={`${container} grid grid-cols-1 lg:grid-cols-12 gap-14`}>
-
+      <section id="preguntas" className="scroll-mt-32 py-20 sm:py-24 bg-white border-t border-neutral-950/10">
+        <div className={`${container} grid grid-cols-1 lg:grid-cols-12 gap-10`}>
           <aside className="lg:col-span-5">
-            <div className="lg:sticky lg:top-36 border border-neutral-200 rounded-xl p-8 space-y-5">
+            <div className="lg:sticky lg:top-36 rounded-[1.5rem] border border-neutral-950/10 bg-[#f5f3ee] p-8 space-y-5">
               <IconBox>
                 <Ruler size={20} />
               </IconBox>
-              <h2 className="text-xl font-semibold tracking-tight text-neutral-900">
+              <h2 className="text-2xl font-extrabold tracking-[-0.035em] text-neutral-950">
                 ¿Sabías que tus lentes deben tener una inclinación?
               </h2>
               <p className="text-neutral-600 leading-relaxed">
-                Se llama <strong className="text-neutral-900 font-semibold">ángulo pantoscópico</strong>: una ligera inclinación del armazón, de alrededor de 15 grados, que junto con la altura y distancia correctas permite que la mica trabaje como debe. Es clave para leer cómodamente con lentes progresivos.
+                Se llama <strong className="text-neutral-950 font-bold">ángulo pantoscópico</strong>: una ligera inclinación del armazón, de alrededor de 15 grados, que junto con la altura y distancia correctas permite que la mica trabaje como debe. Es clave para leer cómodamente con lentes progresivos.
               </p>
               <p className="text-neutral-600 leading-relaxed">
                 Por eso, después de colocar tus micas, ajustamos el armazón. Pregúntanos en tu visita.
@@ -364,19 +381,18 @@ export default function ServiciosPage() {
 
           <div className="lg:col-span-7 space-y-8">
             <SectionHeading eyebrow="Dudas comunes" title="Preguntas frecuentes" />
-            <div className="border-t border-neutral-900">
+            <div className="border-t border-neutral-950">
               {faqs.map(({ q, a }) => (
-                <details key={q} className="group border-b border-neutral-200">
-                  <summary className="flex items-start justify-between gap-6 py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-medium text-lg text-neutral-900 hover:text-red-600 transition-colors">
+                <details key={q} className="group border-b border-neutral-950/10">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-bold text-neutral-950 transition-colors hover:text-red-600 [&::-webkit-details-marker]:hidden">
                     {q}
-                    <Plus size={20} className="shrink-0 mt-1 text-neutral-400 transition-transform group-open:rotate-45" />
+                    <Plus size={20} className="mt-1 shrink-0 text-neutral-400 transition-transform group-open:rotate-45" />
                   </summary>
                   <p className="pb-6 pr-10 text-neutral-600 leading-relaxed">{a}</p>
                 </details>
               ))}
             </div>
           </div>
-
         </div>
       </section>
 
@@ -386,6 +402,7 @@ export default function ServiciosPage() {
         message="Hola, quisiera consultar información sobre sus servicios ópticos en Plaza Dorada."
         location="servicios_page"
       />
+
     </div>
   );
 }

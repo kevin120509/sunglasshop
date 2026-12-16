@@ -1,238 +1,281 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
+  Clock,
+  Eye,
+  Glasses,
+  Layers,
   MapPin,
   Phone,
-  Glasses,
-  Eye,
-  ArrowRight,
-  Layers,
+  Settings,
   Stethoscope,
-  Clock
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Reveal from "@/components/Reveal";
+import BrandCarousel from "@/components/BrandCarousel";
+import { TrackedAnchor, TrackedLink } from "@/components/TrackedLink";
 import {
   WHATSAPP_URL,
   Eyebrow,
   SectionHeading,
   IconBox,
-  btnPrimary,
+  btnOutlineDark,
+  btnOutlineLight,
   btnWhatsapp,
-  btnOutlineLight
 } from "@/components/ui";
-import { trackEvent } from "@/lib/analytics";
+import { brands } from "@/lib/brands";
+
+const highlights = [
+  {
+    icon: Eye,
+    title: "Examen de la vista",
+    text: "Medimos tu agudeza visual para conocer tu graduación y orientarte con claridad.",
+    href: "/servicios",
+    event: "view_services" as const,
+  },
+  {
+    icon: Layers,
+    title: "Micas y tratamientos",
+    text: "Micas digitalizadas, antirreflejantes, fotocromáticas y protección contra luz azul.",
+    href: "/servicios#micas",
+    event: "view_services" as const,
+  },
+  {
+    icon: Glasses,
+    title: "Armazones y solares",
+    text: "Armazones de marca y lentes de sol para probar en tienda, según tu rostro y uso diario.",
+    href: "/lentes",
+    event: "view_products" as const,
+  },
+  {
+    icon: Settings,
+    title: "Ajuste y reparación",
+    text: "Nivelación de varillas, cambio de plaquetas y ajuste para que tus lentes queden bien.",
+    href: "/servicios#servicios",
+    event: "view_services" as const,
+  },
+];
 
 const steps = [
   {
     icon: Eye,
     title: "Resolvemos tu problema visual",
-    text: "Examen de la vista para detectar y corregir miopía, hipermetropía, astigmatismo o presbicia. Si notamos algo que requiere a un médico oftalmólogo, te lo decimos y te canalizamos.",
+    text: "Examen de la vista para conocer tu graduación y detectar si necesitas atención médica adicional.",
   },
   {
     icon: Layers,
     title: "Te asesoramos en la mica",
-    text: "Te explicamos con claridad las opciones de micas y tratamientos según tu graduación y tu uso diario, para que entiendas qué estás eligiendo.",
+    text: "Te explicamos micas y tratamientos según tu uso diario, sin tecnicismos innecesarios.",
   },
   {
     icon: Glasses,
     title: "Eliges tu armazón",
-    text: "Con tu graduación y tu mica definidas, te orientamos para encontrar el armazón que mejor se adapte a tu rostro, estilo y presupuesto.",
+    text: "Eliges un armazón de marca que se adapte a tu rostro, estilo y presupuesto.",
   },
 ];
 
-const sections = [
-  {
-    icon: Eye,
-    title: "Servicios ópticos",
-    text: "Examen de la vista, gamas de micas explicadas con claridad, ajuste de tus lentes después del examen y Hospital de Lentes para reparaciones.",
-    href: "/servicios",
-    cta: "Ver servicios",
-    event: "view_services" as const,
-  },
-  {
-    icon: Glasses,
-    title: "Lentes y marcas",
-    text: "Armazones para dama, caballero y jóvenes, lentes de sol con filtro UV, micas digitalizadas y asesoría de imagen para elegir el modelo ideal.",
-    href: "/lentes",
-    cta: "Ver lentes y marcas",
-    event: "view_products" as const,
-  },
-  {
-    icon: MapPin,
-    title: "Visítanos en Plaza Dorada",
-    text: "Conoce nuestra ubicación exacta, llamada directa, canal de WhatsApp y cómo llegar por la entrada 3 de Soriana en Mérida.",
-    href: "/visitanos",
-    cta: "Ver dirección",
-    event: "click_directions" as const,
-    accent: true,
-  },
-];
+const heroBrands = brands.slice(0, 4);
+const whatsappHeroHref = `${WHATSAPP_URL}?text=${encodeURIComponent(
+  "Hola, quisiera información sobre sus lentes y servicios en Plaza Dorada."
+)}`;
 
 export default function Home() {
-  const handlePhoneClick = () => trackEvent("click_phone", { section: "inicio" });
-  const handleWhatsappClick = () => trackEvent("click_whatsapp", { section: "inicio" });
-  const handleDirectionsClick = () => trackEvent("click_directions", { section: "inicio" });
-
   return (
     <div className="flex flex-col">
+      <section className="relative overflow-hidden bg-neutral-950 text-white">
+        <div className="absolute inset-0 bg-grid-light" aria-hidden="true" />
+        <div className="absolute inset-x-0 top-0 h-1 bg-red-600" aria-hidden="true" />
 
-      <h1 className="sr-only">Sunglass Shop Óptica</h1>
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 py-16 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-7 space-y-8">
+            <div className="animate-fade-up">
+              <Eyebrow light>Plaza Dorada · Mérida, Yucatán</Eyebrow>
+            </div>
 
-      {/* 1a. HERO MÓVIL (&lt;768px): foto completa sin recorte, info debajo */}
-      <section className="md:hidden bg-neutral-950 text-white">
-        <Image
-          src="/images/local-fachada-hero.jpg"
-          alt="Fachada de Sunglass Shop Óptica en Plaza Dorada, Mérida"
-          width={1367}
-          height={1151}
-          sizes="100vw"
-          className="w-full h-auto"
-          priority
-        />
+            <div className="space-y-6 animate-fade-up animate-delay-100">
+              <h1 className="max-w-3xl text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.055em] leading-[0.95] text-balance">
+                Óptica en <span className="text-red-500">Plaza Dorada</span> para ver bien y elegir bien.
+              </h1>
+              <p className="text-xl sm:text-2xl text-neutral-200 leading-snug max-w-2xl text-pretty">
+                Examen de la vista, micas y armazones de marca con asesoría personalizada.
+              </p>
+              <p className="text-base text-neutral-400 leading-relaxed max-w-xl">
+                Visítanos en el Local 64 o escríbenos antes de salir para resolver tus dudas.
+              </p>
+            </div>
 
-        <div className="px-5 py-6 space-y-4">
-          <Eyebrow light>Plaza Dorada · Mérida, Yucatán</Eyebrow>
-          <p className="text-3xl font-bold tracking-tight leading-[1.08] text-pretty">
-            Examen de la vista, micas de calidad y orientación honesta.
-          </p>
-          <p className="text-base text-neutral-300 leading-relaxed">
-            Primero resolvemos cómo ves. Después te ayudamos a elegir la mica y el armazón adecuados para ti.
-          </p>
-
-          <div className="flex flex-col gap-3 pt-1">
-            <Link href="/visitanos" onClick={handleDirectionsClick} className={`${btnPrimary} w-full`}>
-              <MapPin size={18} /> Cómo llegar
-            </Link>
-            <div className="flex gap-3">
-              <a
-                href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hola, quisiera información sobre sus lentes y servicios en Plaza Dorada.")}`}
+            <div className="flex flex-col sm:flex-row gap-3 animate-fade-up animate-delay-200">
+              <TrackedAnchor
+                href={whatsappHeroHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleWhatsappClick}
-                className={`${btnWhatsapp} flex-1`}
+                eventName="click_whatsapp"
+                eventParams={{ section: "inicio" }}
+                className={btnWhatsapp}
               >
-                <WhatsAppIcon size={18} /> WhatsApp
-              </a>
-              <a href="tel:9999874504" onClick={handlePhoneClick} className={`${btnOutlineLight} flex-1`}>
-                <Phone size={16} /> Llamar
-              </a>
+                <WhatsAppIcon size={18} /> Enviar WhatsApp
+              </TrackedAnchor>
+              <TrackedLink
+                href="/visitanos"
+                eventName="click_directions"
+                eventParams={{ section: "inicio" }}
+                className={btnOutlineLight}
+              >
+                <MapPin size={18} /> Cómo llegar
+              </TrackedLink>
+              <TrackedAnchor
+                href="tel:9999874504"
+                eventName="click_phone"
+                eventParams={{ section: "inicio" }}
+                className="inline-flex min-h-12 items-center justify-center gap-2 px-2 text-sm font-bold uppercase tracking-[0.12em] text-neutral-300 hover:text-white transition-colors"
+              >
+                <Phone size={16} /> 9999 874504
+              </TrackedAnchor>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-white/10 flex flex-col gap-3 text-sm">
-            <div className="flex items-start gap-2">
-              <MapPin size={16} className="text-red-500 shrink-0 mt-0.5" />
-              <span className="text-neutral-200">Plaza Dorada, Local 64 · Entrada 3 por Soriana</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <Clock size={16} className="text-red-500 shrink-0 mt-0.5" />
-              <span className="text-neutral-200">Lunes a sábado, 11:00 a 20:00 h</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="h-1 bg-red-600" />
-      </section>
-
-      {/* 1b. HERO ESCRITORIO (≥768px): foto en tarjeta junto al texto */}
-      <section className="hidden md:flex relative bg-neutral-950 text-white overflow-hidden min-h-[640px] flex-col">
-        <div className="absolute inset-x-0 bottom-0 h-px bg-red-600 z-20" />
-
-        <div className="flex-1 flex items-center max-w-6xl mx-auto w-full px-5 sm:px-6 py-14 lg:py-20">
-          <div className="grid grid-cols-12 gap-10 lg:gap-14 items-center w-full">
-
-            {/* FOTO EN TARJETA, completa, sin recortar */}
-            <div className="col-span-5 animate-fade-up animate-delay-100">
-              <div className="rounded-2xl overflow-hidden border border-white/10">
+          <div className="lg:col-span-5 animate-fade-up animate-delay-300">
+            <div className="overflow-hidden rounded-[2rem] bg-[#f5f3ee] text-neutral-950 shadow-2xl shadow-black/30">
+              <div className="border-b border-neutral-950/10">
                 <Image
                   src="/images/local-fachada-hero.jpg"
-                  alt="Fachada de Sunglass Shop Óptica en Plaza Dorada, Mérida"
+                  alt="Fachada real de Sunglass Shop Óptica en Plaza Dorada, Mérida"
                   width={1367}
                   height={1151}
-                  sizes="(min-width: 1024px) 40vw, 45vw"
+                  sizes="(min-width: 1024px) 38vw, 100vw"
                   className="w-full h-auto"
                   priority
                 />
-                <div className="flex items-center gap-2 bg-neutral-950 px-5 py-3 text-sm">
-                  <MapPin size={16} className="text-red-500 shrink-0" />
-                  <span>Plaza Dorada · Local 64</span>
+              </div>
+
+              <div className="grid grid-cols-2 border-b border-neutral-950/10">
+                {heroBrands.map((brand) => (
+                  <div key={brand.name} className="flex h-20 items-center justify-center border-neutral-950/10 px-5 odd:border-r first:border-b [&:nth-child(2)]:border-b">
+                    <Image
+                      src={brand.logo}
+                      alt={brand.name}
+                      width={Math.round(brand.width)}
+                      height={Math.round(brand.height)}
+                      style={{ aspectRatio: `${brand.width} / ${brand.height}`, width: "auto", height: "auto" }}
+                      className="max-h-8 max-w-full object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-5 p-7 sm:p-8">
+                <div className="flex items-start gap-3">
+                  <MapPin size={18} className="text-red-600 shrink-0 mt-0.5" />
+                  <div className="space-y-1 text-sm">
+                    <strong className="block font-bold text-base">Plaza Dorada, Local 64</strong>
+                    <span className="block text-neutral-600">Calle 50 No. 143 x 15 y 19, Nueva Hidalgo</span>
+                    <span className="block text-neutral-600">Entrada 3 por Soriana</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Clock size={18} className="text-red-600 shrink-0 mt-0.5" />
+                  <div className="space-y-1 text-sm">
+                    <strong className="block font-bold text-base">Lunes a sábado</strong>
+                    <span className="block text-neutral-600">11:00 a 20:00 h</span>
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* TEXTO */}
-            <div className="col-span-7 space-y-5 animate-fade-up animate-delay-200">
-              <Eyebrow light>Plaza Dorada · Mérida, Yucatán</Eyebrow>
-              <p className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08] text-pretty">
-                Examen de la vista, micas de calidad y orientación honesta.
-              </p>
-              <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-md">
-                Primero resolvemos cómo ves. Después te ayudamos a elegir la mica y el armazón adecuados para ti.
-              </p>
-
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link href="/visitanos" onClick={handleDirectionsClick} className={btnPrimary}>
-                  <MapPin size={18} /> Cómo llegar
-                </Link>
-                <a
-                  href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hola, quisiera información sobre sus lentes y servicios en Plaza Dorada.")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleWhatsappClick}
-                  className={btnWhatsapp}
-                >
-                  <WhatsAppIcon size={18} /> WhatsApp
-                </a>
-                <a href="tel:9999874504" onClick={handlePhoneClick} className={btnOutlineLight}>
-                  <Phone size={16} /> Llamar
-                </a>
-              </div>
-            </div>
-
+        <div className="relative border-t border-white/10">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-neutral-400">
+            <span className="flex items-center gap-2"><MapPin size={15} className="text-red-500" /> Local 64, Plaza Dorada</span>
+            <span className="flex items-center gap-2"><Clock size={15} className="text-red-500" /> Lunes a sábado · 11:00 a 20:00 h</span>
+            <span className="flex items-center gap-2"><Phone size={15} className="text-red-500" /> 9999 874504</span>
           </div>
         </div>
       </section>
 
-      {/* 2. PROCESO DE ATENCIÓN EN 3 PASOS */}
-      <section className="py-24">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-14">
+      <BrandCarousel />
+
+      <section className="py-20 sm:py-24 bg-grid-dark">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 space-y-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <SectionHeading
+              eyebrow="Qué encontrarás"
+              title="La información importante, sin rodeos"
+              text="Servicios, micas, armazones y atención en tienda organizados para que encuentres rápido lo que necesitas."
+            />
+            <Link href="/servicios" className={`${btnOutlineDark} shrink-0`}>
+              Ver todos los servicios <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {highlights.map(({ icon: Icon, title, text, href, event }, i) => (
+              <Reveal key={title} delay={i * 100} className="h-full">
+                <TrackedLink
+                  href={href}
+                  eventName={event}
+                  eventParams={{ location: "home_highlight" }}
+                  className="group flex h-full min-h-72 flex-col justify-between rounded-[1.5rem] border border-neutral-950/10 bg-white p-7 transition-all hover:-translate-y-1 hover:border-neutral-950 hover:shadow-xl hover:shadow-neutral-950/8"
+                >
+                  <div className="space-y-6">
+                    <IconBox>
+                      <Icon size={20} />
+                    </IconBox>
+                    <div className="space-y-3">
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">0{i + 1}</span>
+                      <h3 className="text-xl font-extrabold tracking-[-0.03em] text-neutral-950">{title}</h3>
+                      <p className="text-sm text-neutral-600 leading-relaxed">{text}</p>
+                    </div>
+                  </div>
+                  <span className="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-950">
+                    Ver información
+                    <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </TrackedLink>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 sm:py-24 bg-white border-y border-neutral-950/10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 space-y-14">
           <SectionHeading
             eyebrow="Cómo te atendemos"
             title="Tres pasos, en el orden correcto"
             text="Antes de hablar de armazones, nos aseguramos de que realmente veas bien."
           />
 
-          <ol className="grid grid-cols-1 md:grid-cols-3 border-t border-neutral-900">
+          <ol className="grid grid-cols-1 lg:grid-cols-3 gap-px overflow-hidden rounded-[1.5rem] border border-neutral-950/10 bg-neutral-950/10">
             {steps.map(({ icon: Icon, title, text }, i) => (
-              <li
-                key={title}
-                className="pt-8 pb-10 md:pr-10 md:[&:not(:first-child)]:pl-10 md:[&:not(:first-child)]:border-l border-neutral-200 border-b md:border-b-0"
-              >
-                <Reveal delay={i * 120} className="space-y-5">
+              <li key={title} className="bg-white p-8 sm:p-10">
+                <Reveal delay={i * 120} className="space-y-8">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-red-600 tabular-nums">0{i + 1}</span>
-                    <Icon size={22} className="text-neutral-400" />
+                    <span className="text-5xl font-extrabold tracking-[-0.06em] text-neutral-200">0{i + 1}</span>
+                    <IconBox>
+                      <Icon size={20} />
+                    </IconBox>
                   </div>
-                  <h3 className="text-xl font-semibold tracking-tight text-neutral-900">{title}</h3>
-                  <p className="text-neutral-600 leading-relaxed">{text}</p>
+                  <div className="space-y-3">
+                    <h3 className="text-2xl font-extrabold tracking-[-0.035em] text-neutral-950">{title}</h3>
+                    <p className="text-neutral-600 leading-relaxed">{text}</p>
+                  </div>
                 </Reveal>
               </li>
             ))}
           </ol>
 
-          {/* ALCANCE HONESTO */}
           <Reveal delay={100}>
-            <div className="bg-neutral-50 border-l-2 border-red-600 rounded-r-xl p-8 sm:p-10 flex flex-col sm:flex-row gap-6">
+            <div className="rounded-[1.5rem] border-l-4 border-red-600 bg-[#f5f3ee] p-8 sm:p-10 flex flex-col sm:flex-row gap-6">
               <IconBox accent>
                 <Stethoscope size={20} />
               </IconBox>
               <div className="space-y-2">
-                <h3 className="text-lg font-semibold text-neutral-900">Te decimos con honestidad qué podemos resolver</h3>
+                <h3 className="text-xl font-extrabold tracking-[-0.03em] text-neutral-950">Te decimos con honestidad qué podemos resolver</h3>
                 <p className="text-neutral-600 leading-relaxed max-w-3xl">
-                  Corregimos la agudeza visual: miopía, hipermetropía, astigmatismo y presbicia (vista cansada). Condiciones como cataratas, glaucoma o complicaciones visuales por diabetes o hipertensión deben ser atendidas por un médico oftalmólogo, y así te lo indicaremos.
+                  Corregimos miopía, hipermetropía, astigmatismo y vista cansada. Si detectamos algo que requiera oftalmólogo, te lo decimos y te canalizamos.
                 </p>
               </div>
             </div>
@@ -240,46 +283,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. ACCESOS A LAS SECCIONES */}
-      <section className="py-24 bg-neutral-50 border-t border-neutral-200">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-14">
-          <SectionHeading
-            eyebrow="Óptica en Plaza Dorada"
-            title="¿Qué buscas hoy en Sunglass Shop?"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {sections.map(({ icon: Icon, title, text, href, cta, event, accent }, i) => (
-              <Reveal key={href} delay={i * 120}>
-                <Link
-                href={href}
-                onClick={() => trackEvent(event, { location: "home_card" })}
-                className={`group bg-white border rounded-xl p-8 flex flex-col justify-between gap-10 h-full transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-neutral-900/5 ${
-                  accent ? "border-red-600" : "border-neutral-200 hover:border-neutral-900"
-                }`}
-              >
-                <div className="space-y-5">
-                  <IconBox accent={accent}>
-                    <Icon size={20} />
-                  </IconBox>
-                  <h3 className="text-xl font-semibold tracking-tight text-neutral-900">{title}</h3>
-                  <p className="text-neutral-600 leading-relaxed">{text}</p>
-                </div>
-                <span
-                  className={`inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider ${
-                    accent ? "text-red-600" : "text-neutral-900"
-                  }`}
-                >
-                  {cta}
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                </span>
-                </Link>
-              </Reveal>
-            ))}
+      <section className="bg-neutral-950 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-light" aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 py-18 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <Eyebrow light>Visítanos</Eyebrow>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.05em] text-balance">
+              Estamos en Plaza Dorada, Local 64.
+            </h2>
+            <p className="max-w-2xl text-lg text-neutral-400 leading-relaxed">
+              Ven a probarte armazones, pregunta por micas o confirma disponibilidad antes de tu visita.
+            </p>
+          </div>
+          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <TrackedAnchor
+              href={whatsappHeroHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              eventName="click_whatsapp"
+              eventParams={{ section: "inicio" }}
+              className={btnWhatsapp}
+            >
+              <WhatsAppIcon size={18} /> Enviar WhatsApp
+            </TrackedAnchor>
+            <TrackedLink
+              href="/visitanos"
+              eventName="click_directions"
+              eventParams={{ section: "inicio" }}
+              className={btnOutlineLight}
+            >
+              Ver ubicación y horario <ArrowRight size={16} />
+            </TrackedLink>
           </div>
         </div>
       </section>
-
     </div>
   );
 }

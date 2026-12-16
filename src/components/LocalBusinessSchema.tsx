@@ -29,8 +29,7 @@ export default function LocalBusinessSchema() {
         "Wednesday",
         "Thursday",
         "Friday",
-        "Saturday",
-        "Sunday"
+        "Saturday"
       ],
       "opens": "11:00",
       "closes": "20:00"
