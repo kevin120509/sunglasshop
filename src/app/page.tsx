@@ -137,13 +137,14 @@ export default function Home() {
 
           <div className="lg:col-span-5 animate-fade-up animate-delay-300">
             <div className="overflow-hidden rounded-[2rem] bg-[#f5f3ee] text-neutral-950 shadow-2xl shadow-black/30">
-              <div className="flex min-h-56 items-center justify-center border-b border-neutral-950/10 bg-white px-8 py-12">
+              <div className="border-b border-neutral-950/10">
                 <Image
-                  src="/images/logo_sunglass_shop_blanco.png"
-                  alt="Sunglass Shop Óptica Plaza Dorada Mérida"
-                  width={468}
-                  height={100}
-                  className="w-full max-w-[19rem] h-auto"
+                  src="/images/local-fachada-hero.jpg"
+                  alt="Fachada real de Sunglass Shop Óptica en Plaza Dorada, Mérida"
+                  width={1367}
+                  height={1151}
+                  sizes="(min-width: 1024px) 38vw, 100vw"
+                  className="w-full h-auto"
                   priority
                 />
               </div>
