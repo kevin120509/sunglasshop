@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Eye,
   ShieldCheck,
@@ -9,7 +7,6 @@ import {
   Stethoscope,
   Plus,
   Check,
-  FileDown,
   Focus,
   Split,
   Waves,
@@ -18,7 +15,7 @@ import {
   MonitorSmartphone,
   SunMoon,
   Feather,
-  ClipboardCheck
+  ClipboardCheck,
 } from "lucide-react";
 import { SectionHeading, IconBox, PendingNote, CtaBanner } from "@/components/ui";
 import Reveal from "@/components/Reveal";
@@ -87,8 +84,18 @@ const lensDesigns = [
 const treatments = [
   { icon: Award, name: "Varilux · Essilor", text: "Micas progresivas de una de las marcas líderes a nivel mundial." },
   { icon: Camera, name: "Kodak Lens", text: "Micas de alta calidad para resolver distintos problemas visuales." },
-  { icon: MonitorSmartphone, name: "DEESIK Blue HD X6", text: "Micas con protección contra luz azul y antirreflejante con capa hidrofóbica fácil de limpiar.", brochure: "/folletos/folleto-micas-deesik-blue-hd-x6.pdf" },
-  { icon: SunMoon, name: "Transitions Gen S · XTRAactive", text: "Fotocromáticos que se aclaran u oscurecen según la luz; el XTRAactive alcanza su tono más oscuro incluso dentro del auto.", brochure: "/folletos/folleto-lentes-transitions-gen-s.pdf" },
+  {
+    icon: MonitorSmartphone,
+    name: "DEESIK Blue HD X6",
+    text: "Micas con protección contra luz azul y antirreflejante con capa hidrofóbica fácil de limpiar.",
+    brochure: "/folletos/folleto-micas-deesik-blue-hd-x6-realistic-v2.pdf",
+  },
+  {
+    icon: SunMoon,
+    name: "Transitions Gen S · XTRAactive",
+    text: "Fotocromáticos que se aclaran u oscurecen según la luz; el XTRAactive alcanza su tono más oscuro incluso dentro del auto.",
+    brochure: "/folletos/folleto-lentes-transitions-gen-s-realistic-v2.pdf",
+  },
   { icon: Sparkles, name: "Crizal", text: "Tratamiento antirreflejante que reduce reflejos y facilita la limpieza." },
   { icon: Feather, name: "MR-7 · MR-8", text: "Materiales de alto índice: micas más delgadas y ligeras, ideales para graduaciones altas." },
 ];
@@ -272,8 +279,8 @@ export default function ServiciosPage() {
                       rel="noopener noreferrer"
                       className="mt-2 inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-red-700 transition-colors"
                     >
-                      <FileDown size={15} />
-                      Descargar folleto
+                      <Eye size={15} />
+                      Ver folleto
                     </a>
                   )}
                 </div>
@@ -352,6 +359,7 @@ export default function ServiciosPage() {
         message="Hola, quisiera consultar información sobre sus servicios ópticos en Plaza Dorada."
         location="servicios_page"
       />
+
     </div>
   );
 }

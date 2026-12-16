@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Eyebrow, SectionHeading, IconBox, PendingNote, CtaBanner } from "@/components/ui";
 import Reveal from "@/components/Reveal";
+import { brands } from "@/lib/brands";
 
 const categories = [
   {
@@ -51,23 +52,6 @@ const trends = [
     title: "Antirreflejante en tono oro",
     text: "Nuevos tratamientos antirreflejantes con reflejo dorado: la misma protección contra reflejos con un acabado más estético.",
   },
-];
-
-const brands = [
-  { name: "Ray-Ban", logo: "/images/marcas/ray-ban.svg" },
-  { name: "Oakley", logo: "/images/marcas/oakley.svg" },
-  { name: "Tommy Hilfiger", logo: "/images/marcas/tommy-hilfiger.svg" },
-  { name: "Michael Kors", logo: "/images/marcas/michael-kors.svg" },
-  { name: "Vogue", logo: "/images/marcas/vogue.svg" },
-  { name: "Coach", logo: "/images/marcas/coach.svg" },
-  { name: "Guess", logo: "/images/marcas/guess.svg" },
-  { name: "Armani Exchange", logo: "/images/marcas/armani-exchange.svg" },
-  { name: "Arnette", logo: "/images/marcas/arnette.svg" },
-  { name: "Montblanc", logo: "/images/marcas/montblanc.svg" },
-  { name: "Prada", logo: "/images/marcas/prada.svg" },
-  { name: "Burberry", logo: "/images/marcas/burberry.svg" },
-  { name: "Carolina Herrera", logo: "/images/marcas/carolina-herrera.svg" },
-  { name: "Ralph Lauren", logo: "/images/marcas/ralph-lauren.svg" },
 ];
 
 const container = "max-w-6xl mx-auto px-5 sm:px-6";
@@ -139,7 +123,7 @@ export default function LentesPage() {
       </section>
 
       {/* MARCAS DISPONIBLES */}
-      <section className="py-20 sm:py-24">
+      <section id="marcas" className="scroll-mt-32 py-20 sm:py-24">
         <div className={`${container} space-y-10`}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <SectionHeading
@@ -163,7 +147,10 @@ export default function LentesPage() {
                 <img
                   src={brand.logo}
                   alt={brand.name}
+                  width={brand.width}
+                  height={brand.height}
                   loading="lazy"
+                  style={{ aspectRatio: `${brand.width} / ${brand.height}` }}
                   className="h-6 max-w-[80%] object-contain"
                 />
               </li>

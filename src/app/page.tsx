@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Reveal from "@/components/Reveal";
+import BrandCarousel from "@/components/BrandCarousel";
 import {
   WHATSAPP_URL,
   Eyebrow,
@@ -29,17 +30,17 @@ const steps = [
   {
     icon: Eye,
     title: "Resolvemos tu problema visual",
-    text: "Examen de la vista para detectar y corregir miopía, hipermetropía, astigmatismo o presbicia. Si notamos algo que requiere a un médico oftalmólogo, te lo decimos y te canalizamos.",
+    text: "Examen de la vista para conocer tu graduación y detectar si necesitas atención médica adicional.",
   },
   {
     icon: Layers,
     title: "Te asesoramos en la mica",
-    text: "Te explicamos con claridad las opciones de micas y tratamientos según tu graduación y tu uso diario, para que entiendas qué estás eligiendo.",
+    text: "Te explicamos micas y tratamientos según tu uso diario, sin tecnicismos innecesarios.",
   },
   {
     icon: Glasses,
     title: "Eliges tu armazón",
-    text: "Con tu graduación y tu mica definidas, te orientamos para encontrar el armazón que mejor se adapte a tu rostro, estilo y presupuesto.",
+    text: "Eliges un armazón de marca que se adapte a tu rostro, estilo y presupuesto.",
   },
 ];
 
@@ -47,7 +48,7 @@ const sections = [
   {
     icon: Eye,
     title: "Servicios ópticos",
-    text: "Examen de la vista, gamas de micas explicadas con claridad, ajuste de tus lentes después del examen y Hospital de Lentes para reparaciones.",
+    text: "Examen, micas, ajuste y reparación de lentes.",
     href: "/servicios",
     cta: "Ver servicios",
     event: "view_services" as const,
@@ -55,7 +56,7 @@ const sections = [
   {
     icon: Glasses,
     title: "Lentes y marcas",
-    text: "Armazones para dama, caballero y jóvenes, lentes de sol con filtro UV, micas digitalizadas y asesoría de imagen para elegir el modelo ideal.",
+    text: "Armazones de marca, lentes de sol y micas digitalizadas.",
     href: "/lentes",
     cta: "Ver lentes y marcas",
     event: "view_products" as const,
@@ -63,7 +64,7 @@ const sections = [
   {
     icon: MapPin,
     title: "Visítanos en Plaza Dorada",
-    text: "Conoce nuestra ubicación exacta, llamada directa, canal de WhatsApp y cómo llegar por la entrada 3 de Soriana en Mérida.",
+    text: "Ubicación, horario, llamada directa y WhatsApp.",
     href: "/visitanos",
     cta: "Ver dirección",
     event: "click_directions" as const,
@@ -95,10 +96,10 @@ export default function Home() {
                 Sunglass Shop <span className="text-red-600">Óptica</span>
               </h1>
               <p className="text-xl sm:text-2xl text-neutral-200 leading-snug max-w-xl text-pretty">
-                Examen de la vista, micas de calidad y orientación honesta.
+                Examen de la vista, micas y armazones de marca en Plaza Dorada.
               </p>
               <p className="text-base text-neutral-400 leading-relaxed max-w-lg">
-                Primero resolvemos cómo ves. Después te ayudamos a elegir la mica y el armazón adecuados para ti.
+                Te orientamos con claridad para que elijas bien desde la primera visita.
               </p>
             </div>
 
@@ -168,7 +169,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. PROCESO DE ATENCIÓN EN 3 PASOS */}
+      {/* 2. CARRUSEL DE MARCAS */}
+      <BrandCarousel />
+
+      {/* 3. PROCESO DE ATENCIÓN EN 3 PASOS */}
       <section className="py-24">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-14">
           <SectionHeading
@@ -204,7 +208,7 @@ export default function Home() {
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold text-neutral-900">Te decimos con honestidad qué podemos resolver</h3>
                 <p className="text-neutral-600 leading-relaxed max-w-3xl">
-                  Corregimos la agudeza visual: miopía, hipermetropía, astigmatismo y presbicia (vista cansada). Condiciones como cataratas, glaucoma o complicaciones visuales por diabetes o hipertensión deben ser atendidas por un médico oftalmólogo, y así te lo indicaremos.
+                  Corregimos miopía, hipermetropía, astigmatismo y vista cansada. Si detectamos algo que requiera oftalmólogo, te lo decimos y te canalizamos.
                 </p>
               </div>
             </div>
@@ -212,7 +216,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. ACCESOS A LAS SECCIONES */}
+      {/* 4. ACCESOS A LAS SECCIONES */}
       <section className="py-24 bg-neutral-50 border-t border-neutral-200">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 space-y-14">
           <SectionHeading

@@ -26,7 +26,7 @@ export default function Footer() {
             alt="Sunglass Shop Óptica"
             width={468}
             height={100}
-            className="h-9 w-auto"
+            className="h-9 w-auto aspect-[468/100]"
           />
           <p className="text-sm leading-relaxed max-w-sm">
             Óptica en Plaza Dorada, Mérida. Examen de la vista, micas de calidad, armazones y lentes de sol, con orientación honesta.
