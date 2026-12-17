@@ -87,3 +87,11 @@
     transform: none !important;
   }
 }
+
+/* Protección de contenido visual: sin selección ni arrastre en imágenes y videos */
+img,
+video {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
