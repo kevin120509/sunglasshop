@@ -90,14 +90,14 @@ export default function Footer() {
           <h2 className="text-xs font-bold uppercase tracking-[0.22em] text-white mb-5">Contacto</h2>
           <ul className="space-y-5 text-sm">
             <li className="flex items-start gap-3">
-              <MapPin size={16} className="text-red-500 shrink-0 mt-0.5" />
+              <MapPin size={16} className="text-gold shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <span className="block text-white font-semibold">Plaza Dorada, Local 64</span>
                 <span className="block">Calle 50 No. 143 x 15 y 19, Nueva Hidalgo. Entrada 3 por Soriana.</span>
               </div>
             </li>
             <li className="flex items-start gap-3">
-              <Phone size={16} className="text-red-500 shrink-0 mt-0.5" />
+              <Phone size={16} className="text-gold shrink-0 mt-0.5" />
               <a
                 href="tel:9999874504"
                 onClick={() => trackEvent("click_phone", { location: "footer" })}
@@ -107,7 +107,7 @@ export default function Footer() {
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <Clock size={16} className="text-red-500 shrink-0 mt-0.5" />
+              <Clock size={16} className="text-gold shrink-0 mt-0.5" />
               <span className="block text-white font-semibold">Lunes a sábado, 11:00 a 20:00 h</span>
             </li>
           </ul>

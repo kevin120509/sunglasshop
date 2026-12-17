@@ -218,7 +218,7 @@ export default function BrandCarousel() {
                       brand: brand.name,
                     })
                   }
-                  className="group flex h-40 flex-col rounded-[1.25rem] border border-neutral-950/10 bg-[#f5f3ee] p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-neutral-900 hover:shadow-xl hover:shadow-neutral-950/8"
+                  className="group flex h-40 flex-col rounded-[1.25rem] border border-neutral-950/10 bg-[#f9f5eb] p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-neutral-900 hover:shadow-xl hover:shadow-neutral-950/8"
                 >
                   <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-600 transition-colors group-hover:text-red-600">
                     En tienda

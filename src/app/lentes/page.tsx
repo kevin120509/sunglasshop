@@ -114,13 +114,13 @@ export default function LentesPage() {
                       <Icon size={20} />
                     </IconBox>
                     <div className="space-y-3">
-                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">0{i + 1}</span>
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-dark">0{i + 1}</span>
                       <h2 className="text-xl font-extrabold tracking-[-0.03em] text-neutral-950">{title}</h2>
                       <p className="text-sm text-neutral-600 leading-relaxed">{text}</p>
                     </div>
                   </div>
                   <p className="mt-8 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-600">
-                    <span className="w-1.5 h-1.5 bg-red-600 rounded-full shrink-0" />
+                    <span className="w-1.5 h-1.5 bg-gold rounded-full shrink-0" />
                     {tag}
                   </p>
                 </article>
@@ -155,7 +155,7 @@ export default function LentesPage() {
             {brands.map((brand) => (
               <li
                 key={brand.name}
-                className="group flex min-h-36 flex-col justify-between rounded-[1.25rem] border border-neutral-950/10 bg-[#f5f3ee] p-6 transition-all hover:-translate-y-1 hover:border-neutral-950 hover:bg-white hover:shadow-lg hover:shadow-neutral-950/8"
+                className="group flex min-h-36 flex-col justify-between rounded-[1.25rem] border border-neutral-950/10 bg-[#f9f5eb] p-6 transition-all hover:-translate-y-1 hover:border-neutral-950 hover:bg-white hover:shadow-lg hover:shadow-neutral-950/8"
               >
                 <div className="flex h-14 items-center">
                   <Image

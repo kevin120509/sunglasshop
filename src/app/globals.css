@@ -4,13 +4,19 @@
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
+@theme {
+  --color-gold: #d8a62f;
+  --color-gold-dark: #c49425;
+  --color-gold-light: #f5d77f;
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    @apply bg-[#f5f3ee] text-neutral-950 antialiased;
+    @apply bg-[#f9f5eb] text-neutral-950 antialiased;
   }
 
   ::selection {

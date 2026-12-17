@@ -256,7 +256,7 @@ export default function ServiciosPage() {
               <Reveal key={name} delay={i * 120} className="h-full">
                 <article
                   className={`relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] p-8 ${
-                    recommended ? "bg-neutral-950 text-white" : "border border-neutral-950/10 bg-[#f5f3ee]"
+                    recommended ? "bg-neutral-950 text-white" : "border border-neutral-950/10 bg-[#f9f5eb]"
                   }`}
                 >
                   {recommended && (
@@ -265,7 +265,7 @@ export default function ServiciosPage() {
                     </span>
                   )}
                   <div className="space-y-5">
-                    <span className={`text-xs font-bold uppercase tracking-[0.18em] ${recommended ? "text-red-500" : "text-neutral-600"}`}>
+                    <span className={`text-xs font-bold uppercase tracking-[0.18em] ${recommended ? "text-gold" : "text-neutral-600"}`}>
                       Gama 0{i + 1}
                     </span>
                     <h3 className="text-3xl font-extrabold tracking-[-0.04em]">{name}</h3>
@@ -286,7 +286,7 @@ export default function ServiciosPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {lensDesigns.map(({ icon: Icon, name, text }, i) => (
                 <Reveal key={name} delay={i * 100}>
-                  <article className="h-full rounded-[1.25rem] border border-neutral-950/10 bg-[#f5f3ee] p-6 space-y-4">
+                  <article className="h-full rounded-[1.25rem] border border-neutral-950/10 bg-[#f9f5eb] p-6 space-y-4">
                     <IconBox>
                       <Icon size={18} />
                     </IconBox>
@@ -380,7 +380,7 @@ export default function ServiciosPage() {
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
               {deliveryChecks.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-neutral-700">
-                  <Check size={16} className="text-red-600 shrink-0 mt-0.5" />
+                  <Check size={16} className="text-gold-dark shrink-0 mt-0.5" />
                   {item}
                 </li>
               ))}
@@ -392,7 +392,7 @@ export default function ServiciosPage() {
       <section id="preguntas" className="scroll-mt-32 py-20 sm:py-24 bg-white border-t border-neutral-950/10">
         <div className={`${container} grid grid-cols-1 lg:grid-cols-12 gap-10`}>
           <aside className="lg:col-span-5">
-            <div className="lg:sticky lg:top-36 rounded-[1.5rem] border border-neutral-950/10 bg-[#f5f3ee] p-8 space-y-5">
+            <div className="lg:sticky lg:top-36 rounded-[1.5rem] border border-neutral-950/10 bg-[#f9f5eb] p-8 space-y-5">
               <IconBox>
                 <Ruler size={20} />
               </IconBox>
