@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Award,
   Camera,
@@ -6,6 +7,7 @@ import {
   Eye,
   Feather,
   Focus,
+  Gem,
   MonitorSmartphone,
   Plus,
   Ruler,
@@ -86,6 +88,7 @@ const lensDesigns = [
 
 const treatments = [
   { icon: Award, name: "Varilux · Essilor", text: "Micas progresivas de una de las marcas líderes a nivel mundial." },
+  { icon: Gem, name: "Carl Zeiss", text: "Micas de precisión de uno de los fabricantes ópticos más reconocidos del mundo." },
   { icon: Camera, name: "Kodak Lens", text: "Micas de alta calidad para resolver distintos problemas visuales." },
   {
     icon: MonitorSmartphone,
@@ -101,6 +104,14 @@ const treatments = [
   },
   { icon: Sparkles, name: "Crizal", text: "Tratamiento antirreflejante que reduce reflejos y facilita la limpieza." },
   { icon: Feather, name: "MR-7 · MR-8", text: "Materiales de alto índice: micas más delgadas y ligeras, ideales para graduaciones altas." },
+];
+
+const micaBrands = [
+  { name: "Varilux", logo: "/images/micas/varilux.svg", width: 186.29, height: 55.47 },
+  { name: "Carl Zeiss", logo: "/images/micas/zeiss.svg", width: 566.93, height: 566.93 },
+  { name: "Transitions", logo: "/images/micas/transitions.svg", width: 186.29, height: 52.27 },
+  { name: "Kodak", logo: "/images/micas/kodak.svg", width: 198.32, height: 136.24 },
+  { name: "Essilor", logo: "/images/micas/essilor.svg", width: 198.32, height: 137.34 },
 ];
 
 const deliveryChecks = [
@@ -298,6 +309,24 @@ export default function ServiciosPage() {
               text="Marcas de laboratorio reconocidas internacionalmente y laboratorios locales de Mérida."
             />
           </div>
+
+          <Reveal>
+            <div className="rounded-[1.25rem] border border-neutral-950/10 bg-white px-6 py-6 sm:px-10 sm:py-7">
+              <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:justify-between">
+                {micaBrands.map((brand) => (
+                  <Image
+                    key={brand.name}
+                    src={brand.logo}
+                    alt={brand.name}
+                    width={Math.round(brand.width)}
+                    height={Math.round(brand.height)}
+                    style={{ aspectRatio: `${brand.width} / ${brand.height}`, width: "auto", height: "auto" }}
+                    className="max-h-9 max-w-24 sm:max-h-10 sm:max-w-32 object-contain"
+                  />
+                ))}
+              </div>
+            </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {treatments.map(({ icon: Icon, name, text, brochure }) => (

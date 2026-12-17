@@ -14,6 +14,7 @@ import {
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Reveal from "@/components/Reveal";
 import BrandCarousel from "@/components/BrandCarousel";
+import MapEmbed from "@/components/MapEmbed";
 import { TrackedAnchor, TrackedLink } from "@/components/TrackedLink";
 import {
   WHATSAPP_URL,
@@ -90,18 +91,15 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 py-16 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7 space-y-8">
             <div className="animate-fade-up">
-              <Eyebrow light>Plaza Dorada · Mérida, Yucatán</Eyebrow>
+              <Eyebrow light>Mérida, Yucatán</Eyebrow>
             </div>
 
             <div className="space-y-6 animate-fade-up animate-delay-100">
               <h1 className="max-w-3xl text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.055em] leading-[0.95] text-balance">
-                Óptica en <span className="text-red-500">Plaza Dorada</span> para ver bien y elegir bien.
+                Sunglass Shop <span className="text-red-500">Óptica</span>
               </h1>
               <p className="text-xl sm:text-2xl text-neutral-200 leading-snug max-w-2xl text-pretty">
-                Examen de la vista, micas y armazones de marca con asesoría personalizada.
-              </p>
-              <p className="text-base text-neutral-400 leading-relaxed max-w-xl">
-                Visítanos en el Local 64 o escríbenos antes de salir para resolver tus dudas.
+                Examen de la vista y orientación especializada.
               </p>
             </div>
 
@@ -286,34 +284,39 @@ export default function Home() {
       <section className="bg-neutral-950 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-light" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-6 py-18 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-6 space-y-5">
             <Eyebrow light>Visítanos</Eyebrow>
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.05em] text-balance">
               Estamos en Plaza Dorada, Local 64.
             </h2>
             <p className="max-w-2xl text-lg text-neutral-400 leading-relaxed">
-              Ven a probarte armazones, pregunta por micas o confirma disponibilidad antes de tu visita.
+              Entrada 3 por Soriana. Lunes a sábado, 11:00 a 20:00 h.
             </p>
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <TrackedAnchor
+                href={whatsappHeroHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                eventName="click_whatsapp"
+                eventParams={{ section: "inicio" }}
+                className={btnWhatsapp}
+              >
+                <WhatsAppIcon size={18} /> Enviar WhatsApp
+              </TrackedAnchor>
+              <TrackedLink
+                href="/visitanos"
+                eventName="click_directions"
+                eventParams={{ section: "inicio" }}
+                className={btnOutlineLight}
+              >
+                Ver ubicación y horario <ArrowRight size={16} />
+              </TrackedLink>
+            </div>
           </div>
-          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
-            <TrackedAnchor
-              href={whatsappHeroHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              eventName="click_whatsapp"
-              eventParams={{ section: "inicio" }}
-              className={btnWhatsapp}
-            >
-              <WhatsAppIcon size={18} /> Enviar WhatsApp
-            </TrackedAnchor>
-            <TrackedLink
-              href="/visitanos"
-              eventName="click_directions"
-              eventParams={{ section: "inicio" }}
-              className={btnOutlineLight}
-            >
-              Ver ubicación y horario <ArrowRight size={16} />
-            </TrackedLink>
+          <div className="lg:col-span-6">
+            <div className="h-72 sm:h-88 overflow-hidden rounded-[1.5rem] border border-white/15">
+              <MapEmbed />
+            </div>
           </div>
         </div>
       </section>

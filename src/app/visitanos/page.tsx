@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import Reveal from "@/components/Reveal";
+import MapEmbed from "@/components/MapEmbed";
 import { TrackedAnchor } from "@/components/TrackedLink";
 import {
   WHATSAPP_URL,
@@ -134,9 +135,11 @@ export default function VisitanosPage() {
 
           <Reveal delay={120} className="lg:col-span-5 h-full">
             <article className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-neutral-950/10 bg-white">
-              <div className="border-b border-neutral-950/10 bg-[#f5f3ee] p-8 sm:p-10">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">Entrada 3 por Soriana</span>
-                <span className="mt-3 block text-8xl sm:text-9xl font-extrabold tracking-[-0.08em] leading-none text-neutral-950">64</span>
+              <div className="relative h-64 sm:h-72 border-b border-neutral-950/10 bg-[#f5f3ee]">
+                <MapEmbed />
+                <span className="absolute left-4 top-4 rounded-full bg-neutral-950 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-lg">
+                  Entrada 3 por Soriana · Local 64
+                </span>
               </div>
 
               <div className="flex flex-1 flex-col justify-between gap-10 p-8 sm:p-10">

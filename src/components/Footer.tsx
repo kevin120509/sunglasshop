@@ -14,6 +14,12 @@ const links = [
   { name: "Visítanos", href: "/visitanos" },
 ];
 
+const paymentMethods = [
+  { name: "Visa", logo: "/images/pagos/visa.svg", width: 25, height: 9 },
+  { name: "Mastercard", logo: "/images/pagos/mastercard.svg", width: 26, height: 17 },
+  { name: "American Express", logo: "/images/pagos/americanexpress.svg", width: 24, height: 24 },
+];
+
 const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(
   "Hola, me gustaría obtener información sobre sus lentes y servicios en Plaza Dorada."
 )}`;
@@ -33,7 +39,7 @@ export default function Footer() {
             className="h-10 w-auto aspect-[468/100]"
           />
           <p className="text-sm leading-relaxed max-w-sm">
-            Óptica en Plaza Dorada, Mérida. Examen de la vista, micas de calidad, armazones y lentes de sol, con orientación honesta.
+            Óptica en Plaza Dorada, Mérida. Examen de la vista, micas, armazones y lentes de sol, con orientación honesta.
           </p>
           <a
             href={whatsappHref}
@@ -45,6 +51,26 @@ export default function Footer() {
             <WhatsAppIcon size={16} />
             Enviar WhatsApp
           </a>
+          <div className="space-y-3 pt-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">Aceptamos tarjetas</p>
+            <div className="flex items-center gap-2">
+              {paymentMethods.map((pm) => (
+                <span
+                  key={pm.name}
+                  title={pm.name}
+                  className="flex h-8 w-12 items-center justify-center overflow-hidden rounded-md bg-white px-1.5"
+                >
+                  <Image
+                    src={pm.logo}
+                    alt={pm.name}
+                    width={pm.width}
+                    height={pm.height}
+                    className="max-h-5 w-auto object-contain"
+                  />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="md:col-span-3">
