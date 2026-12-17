@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+import ImageProtection from "@/components/ImageProtection";
 
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
 
@@ -68,6 +69,7 @@ export default function RootLayout({
         <noscript>
           <style>{".reveal-motion{opacity:1!important;transform:none!important}"}</style>
         </noscript>
+        <ImageProtection />
         <Header />
         <main id="main" className="flex-grow">{children}</main>
         <Footer />
