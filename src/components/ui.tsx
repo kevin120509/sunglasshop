@@ -18,7 +18,7 @@ export function Eyebrow({ children, light }: { children: React.ReactNode; light?
         light ? "text-neutral-400" : "text-neutral-600"
       }`}
     >
-      <span className="h-px w-9 bg-red-600" />
+      <span className="h-px w-9 bg-gold" />
       {children}
     </span>
   );
@@ -55,8 +55,8 @@ export function SectionHeading({
 export function IconBox({ children, accent }: { children: React.ReactNode; accent?: boolean }) {
   return (
     <div
-      className={`w-11 h-11 flex items-center justify-center shrink-0 text-white rounded-full transition-transform duration-300 group-hover:scale-105 ${
-        accent ? "bg-red-600" : "bg-neutral-950"
+      className={`w-11 h-11 flex items-center justify-center shrink-0 rounded-full transition-transform duration-300 group-hover:scale-105 ${
+        accent ? "bg-gold text-neutral-950" : "bg-neutral-950 text-white"
       }`}
     >
       {children}

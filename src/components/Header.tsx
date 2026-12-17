@@ -59,7 +59,7 @@ export default function Header() {
       <div className="bg-neutral-950 text-neutral-300 text-xs border-b border-white/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 h-10 flex justify-between items-center gap-4">
           <div className="flex min-w-0 items-center gap-2">
-            <MapPin size={13} className="text-red-500 shrink-0" />
+            <MapPin size={13} className="text-gold-dark shrink-0" />
             <span className="truncate">Plaza Dorada, Local 64 · Mérida</span>
           </div>
 
@@ -90,7 +90,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="bg-[#f5f3ee]/92 backdrop-blur-xl border-b border-neutral-950/10">
+      <div className="bg-[#f9f5eb]/92 backdrop-blur-xl border-b border-neutral-950/10">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between gap-6">
           <Link href="/" className="flex items-center shrink-0" aria-label="Sunglass Shop Óptica, inicio">
             <Image
@@ -145,7 +145,7 @@ export default function Header() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="lg:hidden border-t border-neutral-950/10 bg-[#f5f3ee] px-5 pb-6 animate-menu-in">
+          <div className="lg:hidden border-t border-neutral-950/10 bg-[#f9f5eb] px-5 pb-6 animate-menu-in">
             <nav className="flex flex-col divide-y divide-neutral-950/10">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;

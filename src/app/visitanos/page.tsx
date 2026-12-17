@@ -78,7 +78,7 @@ export default function VisitanosPage() {
 
               <div className="p-8 sm:p-10 space-y-8">
                 <div className="space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-red-500">Local 64</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Local 64</p>
                   <h2 className="text-3xl font-extrabold tracking-[-0.04em]">Sunglass Shop Óptica</h2>
                   <p className="text-neutral-400">Plaza Dorada · Mérida, Yucatán</p>
                 </div>
@@ -86,7 +86,7 @@ export default function VisitanosPage() {
                 <div className="divide-y divide-white/10 border-y border-white/10">
                   {details.map(({ icon: Icon, label, value, extra }) => (
                     <div key={label} className="py-5 flex gap-4">
-                      <Icon size={18} className="text-red-500 shrink-0 mt-0.5" />
+                      <Icon size={18} className="text-gold shrink-0 mt-0.5" />
                       <div className="space-y-1">
                         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-400">{label}</p>
                         <p className="text-lg font-semibold text-white">{value}</p>
@@ -135,7 +135,7 @@ export default function VisitanosPage() {
 
           <Reveal delay={120} className="lg:col-span-5 h-full">
             <article className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-neutral-950/10 bg-white">
-              <div className="relative h-64 sm:h-72 border-b border-neutral-950/10 bg-[#f5f3ee]">
+              <div className="relative h-64 sm:h-72 border-b border-neutral-950/10 bg-[#f9f5eb]">
                 <MapEmbed />
                 <span className="absolute left-4 top-4 rounded-full bg-neutral-950 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-lg">
                   Entrada 3 por Soriana · Local 64
@@ -151,12 +151,12 @@ export default function VisitanosPage() {
                 </div>
 
                 <ul className="space-y-5 text-sm">
-                  <li className="flex gap-3 rounded-[1rem] border border-neutral-950/10 bg-[#f5f3ee] p-4">
-                    <Car size={18} className="text-red-600 shrink-0" />
+                  <li className="flex gap-3 rounded-[1rem] border border-neutral-950/10 bg-[#f9f5eb] p-4">
+                    <Car size={18} className="text-gold-dark shrink-0" />
                     <span className="text-neutral-600">Plaza Dorada cuenta con amplio estacionamiento.</span>
                   </li>
-                  <li className="flex gap-3 rounded-[1rem] border border-neutral-950/10 bg-[#f5f3ee] p-4">
-                    <Info size={18} className="text-red-600 shrink-0" />
+                  <li className="flex gap-3 rounded-[1rem] border border-neutral-950/10 bg-[#f9f5eb] p-4">
+                    <Info size={18} className="text-gold-dark shrink-0" />
                     <span className="text-neutral-600">
                       Te recomendamos llamarnos o escribirnos por WhatsApp antes de salir para confirmar disponibilidad de algún modelo o del examen de la vista.
                     </span>

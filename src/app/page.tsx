@@ -95,11 +95,18 @@ export default function Home() {
             </div>
 
             <div className="space-y-6 animate-fade-up animate-delay-100">
-              <h1 className="max-w-3xl text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.055em] leading-[0.95] text-balance">
-                Sunglass Shop <span className="text-red-500">Óptica</span>
+              <h1>
+                <Image
+                  src="/images/logo_sunglass_shop.png"
+                  alt="Sunglass Shop Óptica"
+                  width={1685}
+                  height={360}
+                  priority
+                  className="w-full max-w-xl h-auto"
+                />
               </h1>
               <p className="text-xl sm:text-2xl text-neutral-200 leading-snug max-w-2xl text-pretty">
-                Examen de la vista y orientación especializada.
+                <span className="text-gold font-semibold">Examen de la vista</span> y orientación especializada.
               </p>
             </div>
 
@@ -134,7 +141,7 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-5 animate-fade-up animate-delay-300">
-            <div className="overflow-hidden rounded-[2rem] bg-[#f5f3ee] text-neutral-950 shadow-2xl shadow-black/30">
+            <div className="overflow-hidden rounded-[2rem] bg-[#f9f5eb] text-neutral-950 shadow-2xl shadow-black/30">
               <div className="border-b border-neutral-950/10">
                 <Image
                   src="/images/local-fachada-hero.jpg"
@@ -164,7 +171,7 @@ export default function Home() {
 
               <div className="space-y-5 p-7 sm:p-8">
                 <div className="flex items-start gap-3">
-                  <MapPin size={18} className="text-red-600 shrink-0 mt-0.5" />
+                  <MapPin size={18} className="text-gold-dark shrink-0 mt-0.5" />
                   <div className="space-y-1 text-sm">
                     <strong className="block font-bold text-base">Plaza Dorada, Local 64</strong>
                     <span className="block text-neutral-600">Calle 50 No. 143 x 15 y 19, Nueva Hidalgo</span>
@@ -173,7 +180,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock size={18} className="text-red-600 shrink-0 mt-0.5" />
+                  <Clock size={18} className="text-gold-dark shrink-0 mt-0.5" />
                   <div className="space-y-1 text-sm">
                     <strong className="block font-bold text-base">Lunes a sábado</strong>
                     <span className="block text-neutral-600">11:00 a 20:00 h</span>
@@ -186,9 +193,9 @@ export default function Home() {
 
         <div className="relative border-t border-white/10">
           <div className="max-w-7xl mx-auto px-5 sm:px-6 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-neutral-400">
-            <span className="flex items-center gap-2"><MapPin size={15} className="text-red-500" /> Local 64, Plaza Dorada</span>
-            <span className="flex items-center gap-2"><Clock size={15} className="text-red-500" /> Lunes a sábado · 11:00 a 20:00 h</span>
-            <span className="flex items-center gap-2"><Phone size={15} className="text-red-500" /> 9999 874504</span>
+            <span className="flex items-center gap-2"><MapPin size={15} className="text-gold" /> Local 64, Plaza Dorada</span>
+            <span className="flex items-center gap-2"><Clock size={15} className="text-gold" /> Lunes a sábado · 11:00 a 20:00 h</span>
+            <span className="flex items-center gap-2"><Phone size={15} className="text-gold" /> 9999 874504</span>
           </div>
         </div>
       </section>
@@ -222,7 +229,7 @@ export default function Home() {
                       <Icon size={20} />
                     </IconBox>
                     <div className="space-y-3">
-                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-red-600">0{i + 1}</span>
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-dark">0{i + 1}</span>
                       <h3 className="text-xl font-extrabold tracking-[-0.03em] text-neutral-950">{title}</h3>
                       <p className="text-sm text-neutral-600 leading-relaxed">{text}</p>
                     </div>
@@ -266,7 +273,7 @@ export default function Home() {
           </ol>
 
           <Reveal delay={100}>
-            <div className="rounded-[1.5rem] border-l-4 border-red-600 bg-[#f5f3ee] p-8 sm:p-10 flex flex-col sm:flex-row gap-6">
+            <div className="rounded-[1.5rem] border-l-4 border-gold bg-[#f9f5eb] p-8 sm:p-10 flex flex-col sm:flex-row gap-6">
               <IconBox accent>
                 <Stethoscope size={20} />
               </IconBox>
